@@ -1,24 +1,28 @@
-#🏥 Clinical PDF AI Assistant
-An end-to-end **RAG (Retrieval-Augmened Generation)** application designed for medical professionals to query multiple clinical documents simultaneously.
+🏥 Clinical AI Assistant (RAG)
+A production-ready RAG (Retrieval-Augmented Generation) application for clinical document intelligence. Built with LangChain, Groq (Llama-3), and ChromaDB, and fully containerized with Docker.
 
-## Key Features
--**Multi-Doc Retrieval**:Searches across 11+ clinical PDFS using a ChromaDB vector store.
--**Deep Context**:Configured with 'k=10' to ensure comprehensive medical context is retrieved.
--**Production Ready**: Fully containerized with Docor for seamless cloud deployment.
--**Interactive UI**: Built with Streamlit for a clean,user-friendly experience.
+🚀 Cloud Deployment (Fastest Way to Run)
+Instead of cloning and building locally, you can pull the fully configured environment (including the 11 medical PDFs and database) directly from Docker Hub
+bash:
+docker pull shravyakongari/clinical_assistant:v1
+docker run -p 8501:8501 shravyakongari/clinical_assistant:v1
+🧠 Knowledge Base
+This assistant is specialized using 11 clinical sources, including:
 
-##Tech Stack
--**LLM**: Groq (Llama-3/Mixtral)
--**Embeddings**: HuggingFace(sentence-transformers)
--**Database**: ChromaDB(Vector Store)
--**Framework**: LangChain & Streamlit
--**Deployment**: Docker & Ngrok
+WHO Guidelines & India DM Management Protocols
 
-## Local Setup
-1.Clone the repository.
-2.Add your Groq API Key to the sidebar,\.
-3. Run using Docker:
-   ```bash
-   docker build -t clinical-ai .
-   docker run -p 8501:8501 clinical-ai
+Pharmacological Classifications (KD Tripathi)
 
+Specialized docs for Asthma, Polypharmacy, and Drug Interactions
+
+🛠️ Local Setup
+Clone the repository.
+
+Add your Groq API Key to the sidebar.
+
+Run using Docker:
+
+Bash
+
+docker build -t clinical-ai .
+docker run -p 8501:8501 clinical-ai
